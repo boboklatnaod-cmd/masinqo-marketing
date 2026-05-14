@@ -1,0 +1,524 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ChevronRight, 
+  CheckCircle2, 
+  BarChart3, 
+  Users, 
+  Zap, 
+  Video, 
+  Target, 
+  TrendingUp, 
+  MessageSquare,
+  Menu,
+  X,
+  ShieldCheck,
+  Phone,
+  Send,
+  Mail,
+  Copy,
+  ExternalLink,
+  Instagram,
+  User,
+  Search,
+  Clock
+} from 'lucide-react';
+
+const App = () => {
+  // ==========================================
+  // STEP 1: PASTE YOUR GOOGLE FORM DATA HERE
+  // ==========================================
+ 
+  // 1. Fixed URL
+  const GOOGLE_FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLScY1sYKrNw3MGWnLCFh8eDfIbFXVoQqg4hVi-vllKpipgPl_A/formresponse";
+
+  // 2. Your Entry IDs
+  const NAME_ENTRY_ID = "entry.1620855664";   // Replace with your Name ID
+  const PHONE_ENTRY_ID = "entry.687970487";  // Replace with your Phone ID
+  const SOCIAL_ENTRY_ID = "entry.1282478590"; // Replace with your Username ID
+
+  // ==========================================
+  // END OF SETTINGS
+  // ==========================================
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const openContact = () => {
+    setShowContactModal(true);
+    setMobileMenuOpen(false);
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    const formData = new FormData();
+    formData.append(NAME_ENTRY_ID, e.target.fullname.value);
+    formData.append(PHONE_ENTRY_ID, e.target.phone.value);
+    formData.append(SOCIAL_ENTRY_ID, e.target.username.value);
+    
+    try {
+      await fetch(GOOGLE_FORM_ACTION_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      });
+      setSubmitted(true);
+    } catch (error) {
+      console.error("Submission error", error);
+      setSubmitted(true); // Usually succeeds even with CORS errors
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const services = [
+    { name: "Strategic Research", icon: <Search className="w-6 h-6" />, desc: "We perform 10+ hours of deep-dive research per client to ensure every post has a purpose." },
+    { name: "Short-Form Mastery", icon: <Video className="w-6 h-6" />, desc: "High-retention editing designed specifically for TikTok and Instagram algorithms." },
+    { name: "Content Strategy", icon: <Target className="w-6 h-6" />, desc: "Custom roadmaps based on your specific niche and long-term brand goals." },
+    { name: "Audience Psychology", icon: <Zap className="w-6 h-6" />, desc: "Understanding the 'why' behind the click to create deeper brand connections." },
+    { name: "Trend Analysis", icon: <TrendingUp className="w-6 h-6" />, desc: "Capitalizing on viral moments before they peak to maximize organic reach." },
+    { name: "Community Management", icon: <MessageSquare className="w-6 h-6" />, desc: "Nurturing your audience to turn passive viewers into active customers." },
+    { name: "Brand Positioning", icon: <ShieldCheck className="w-6 h-6" />, desc: "Crafting a unique voice that makes you the authority in your industry." },
+    { name: "Growth Optimization", icon: <BarChart3 className="w-6 h-6" />, desc: "Constant data iteration to ensure your account never hits a plateau." }
+  ];
+
+  const packages = [
+    {
+      name: "Blue Spark",
+      price: "27,000",
+      views: "250K+",
+      features: ["20 Short-Form Videos", "Video Editing", "10+ Hours Research", "Community Management", "Posting & Scheduling", "Performance Tracking"],
+      highlight: false
+    },
+    {
+      name: "Sky Momentum",
+      price: "39,000",
+      views: "340K+",
+      features: ["30 Short-Form Videos", "Advanced Strategy", "Competitor Psychology", "Higher Posting Frequency", "Priority Research", "Everything in Blue Spark"],
+      highlight: true
+    },
+    {
+      name: "Masinqo Elite",
+      price: "54,000",
+      views: "670K+",
+      features: ["40 Short-Form Videos", "Full Account Management", "Deep Niche Domination", "Daily Optimization", "Executive Support", "Maximum Brand Growth"],
+      highlight: false
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#050A10] text-white font-sans selection:bg-sky-500/30 scroll-smooth">
+      {/* Contact Modal */}
+      {showContactModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-black/90 backdrop-blur-sm">
+          <div className="bg-[#0A121A] border border-sky-500/30 w-full max-w-lg rounded-[32px] p-8 relative animate-in fade-in zoom-in duration-300">
+            <button 
+              onClick={() => setShowContactModal(false)}
+              className="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors"
+            >
+              <X size={24} />
+            </button>
+            
+            <div className="text-center mb-8">
+              <div className="w-16 h-16 bg-sky-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <span className="text-black font-black text-2xl italic">M</span>
+              </div>
+              <h2 className="text-3xl font-bold tracking-tight mb-2 italic">Get In Touch</h2>
+              <p className="text-gray-400">Ready to scale? Connect with our team directly.</p>
+            </div>
+
+            <div className="space-y-4">
+              <a href="tel:0990120912" className="flex items-center justify-between p-5 bg-white/5 border border-white/5 rounded-2xl hover:border-sky-500/50 hover:bg-sky-500/5 transition-all group">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-sky-500/10 rounded-xl text-sky-400 group-hover:bg-sky-500 group-hover:text-black transition-all">
+                    <Phone size={20} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Call Us</div>
+                    <div className="text-lg font-bold">0990120912</div>
+                  </div>
+                </div>
+                <ChevronRight size={20} className="text-gray-600 group-hover:text-sky-400" />
+              </a>
+
+              <a href="https://t.me/masinqomarketing" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-5 bg-white/5 border border-white/5 rounded-2xl hover:border-sky-500/50 hover:bg-sky-500/5 transition-all group">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-sky-500/10 rounded-xl text-sky-400 group-hover:bg-sky-500 group-hover:text-black transition-all">
+                    <Send size={20} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Telegram</div>
+                    <div className="text-lg font-bold">@masinqomarketing</div>
+                  </div>
+                </div>
+                <ExternalLink size={20} className="text-gray-600 group-hover:text-sky-400" />
+              </a>
+
+              <a href="mailto:masinqomarketing@gmail.com" className="flex items-center justify-between p-5 bg-white/5 border border-white/5 rounded-2xl hover:border-sky-500/50 hover:bg-sky-500/5 transition-all group">
+                <div className="flex items-center space-x-4">
+                  <div className="p-3 bg-sky-500/10 rounded-xl text-sky-400 group-hover:bg-sky-500 group-hover:text-black transition-all">
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Email</div>
+                    <div className="text-lg font-bold">masinqomarketing@gmail.com</div>
+                  </div>
+                </div>
+                <Copy size={20} className="text-gray-600 group-hover:text-sky-400" />
+              </a>
+            </div>
+
+            <button 
+              onClick={() => setShowContactModal(false)}
+              className="w-full mt-8 py-4 text-gray-500 text-sm font-bold uppercase tracking-widest hover:text-white transition-colors"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-black/80 backdrop-blur-md py-4 border-b border-white/5' : 'bg-transparent py-8'}`}>
+        <div className="container mx-auto px-6 flex justify-between items-center">
+          <div className="flex items-center space-x-2">
+            <div className="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center">
+              <span className="text-black font-black text-xl italic">M</span>
+            </div>
+            <span className="text-2xl font-bold tracking-tighter uppercase">Masinqo<span className="text-sky-500 italic">.</span></span>
+          </div>
+          
+          <div className="hidden md:flex items-center space-x-10 text-sm font-medium tracking-widest uppercase">
+            <a href="#services" className="hover:text-sky-400 transition-colors">Services</a>
+            <a href="#packages" className="hover:text-sky-400 transition-colors">Packages</a>
+            <a href="#results" className="hover:text-sky-400 transition-colors">Results</a>
+            <button onClick={openContact} className="bg-sky-500 text-black px-6 py-3 rounded-full hover:bg-sky-400 transition-all transform hover:scale-105 active:scale-95 font-bold">
+              Book Call
+            </button>
+          </div>
+
+          <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-sky-600/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-sky-900/10 rounded-full blur-[100px]"></div>
+
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-bold tracking-widest uppercase mb-8">
+              <span className="relative flex h-2 w-2 mr-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+              </span>
+              Digital Dominance Redefined
+            </div>
+            <h1 className="text-6xl md:text-8xl font-bold leading-tight mb-8 tracking-tighter">
+              Scale Your Brand To <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-white italic">Millions.</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-400 leading-relaxed max-w-2xl mb-12">
+              We help high-end brands dominate social ecosystems through high-retention content and aggressive organic growth strategies.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-6">
+              <button onClick={openContact} className="px-8 py-5 bg-sky-500 text-black font-bold rounded-2xl flex items-center justify-center hover:bg-sky-400 transition-all group">
+                Book a Free Consultation
+                <ChevronRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </button>
+              <a href="#packages" className="px-8 py-5 bg-white/5 border border-white/10 text-white font-bold rounded-2xl flex items-center justify-center hover:bg-white/10 transition-all">
+                View Packages
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-24 bg-[#080E16]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-sky-500 font-bold tracking-[0.2em] uppercase text-sm mb-4">The Methodology</h2>
+            <h3 className="text-4xl md:text-6xl font-bold tracking-tight">Our Core Services.</h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, idx) => (
+              <div key={idx} className="p-8 bg-white/5 rounded-3xl border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all group">
+                <div className="w-12 h-12 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-400 mb-6 group-hover:bg-sky-500 group-hover:text-black transition-all">
+                  {service.icon}
+                </div>
+                <h4 className="text-xl font-bold mb-3 tracking-tight italic">{service.name}</h4>
+                <p className="text-gray-500 text-sm leading-relaxed">
+                  {service.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Results Section */}
+      <section id="results" className="py-24 relative">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div>
+              <h2 className="text-sky-500 font-bold tracking-[0.2em] uppercase text-sm mb-4">The Competitive Edge</h2>
+              <h3 className="text-4xl md:text-5xl font-bold mb-8 tracking-tight">Data-Driven Growth.</h3>
+              
+              <div className="space-y-8">
+                <div className="flex items-start space-x-4">
+                  <div className="mt-1 bg-sky-500/20 p-2 rounded-lg"><TrendingUp className="w-5 h-5 text-sky-400" /></div>
+                  <div>
+                    <h5 className="text-lg font-bold mb-1 italic">Organic Reach</h5>
+                    <p className="text-gray-400">Stop paying for ads. We build organic engines that generate millions of views without a single dollar in ad spend.</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="mt-1 bg-sky-500/20 p-2 rounded-lg"><Video className="w-5 h-5 text-sky-400" /></div>
+                  <div>
+                    <h5 className="text-lg font-bold mb-1 italic">Viral Retention</h5>
+                    <p className="text-gray-400">We use advanced editing techniques and psychological triggers to ensure viewers watch until the very end.</p>
+                  </div>
+                </div>
+                <div className="flex items-start space-x-4">
+                  <div className="mt-1 bg-sky-500/20 p-2 rounded-lg"><Target className="w-5 h-5 text-sky-400" /></div>
+                  <div>
+                    <h5 className="text-lg font-bold mb-1 italic">Niche Domination</h5>
+                    <p className="text-gray-400">We position your brand as the undisputed leader in your industry, making competitors irrelevant.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="bg-gradient-to-tr from-sky-600/20 to-sky-400/20 rounded-[40px] p-8 border border-white/10 backdrop-blur-xl text-center">
+                <div className="py-12">
+                   <div className="text-6xl font-black text-sky-400 mb-2">94%</div>
+                   <div className="text-sm font-black uppercase tracking-[0.3em] text-white">Client Retention Rate</div>
+                   <div className="mt-6 text-gray-400 text-sm italic">"We don't just create videos. We create digital assets that grow your business 24/7."</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Package Section */}
+      <section id="packages" className="py-24 bg-[#050A10] relative overflow-hidden">
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="text-center mb-20">
+            <h2 className="text-sky-500 font-bold tracking-[0.2em] uppercase text-sm mb-4">Investment</h2>
+            <h3 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">Choose Your Level.</h3>
+            <p className="text-gray-400 max-w-xl mx-auto">Select the plan that fits your growth ambitions. All packages are monthly retainers.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {packages.map((pkg, idx) => (
+              <div 
+                key={idx} 
+                className={`relative flex flex-col p-10 rounded-[40px] border transition-all duration-500 group ${
+                  pkg.highlight 
+                  ? 'bg-gradient-to-b from-sky-900/20 to-black border-sky-500 shadow-[0_0_50px_rgba(14,165,233,0.1)] scale-105 z-10' 
+                  : 'bg-white/5 border-white/5 hover:border-white/20'
+                }`}
+              >
+                {pkg.highlight && (
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-sky-500 text-black px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest">
+                    Most Recommended
+                  </div>
+                )}
+                
+                <h4 className="text-2xl font-bold mb-2 uppercase tracking-tighter italic">{pkg.name}</h4>
+                <div className="flex items-baseline mb-4">
+                  <span className="text-4xl font-black">{pkg.price}</span>
+                  <span className="text-gray-500 ml-2 uppercase text-xs font-bold tracking-widest">ETB / MONTH</span>
+                </div>
+                
+                <div className="py-4 px-4 bg-sky-500/10 border border-sky-500/20 rounded-2xl mb-8">
+                  <div className="text-sky-400 text-xs font-bold uppercase tracking-widest mb-1">Guaranteed</div>
+                  <div className="text-lg font-bold">{pkg.views} Monthly Views</div>
+                </div>
+
+                <div className="flex-grow space-y-4 mb-10">
+                  {pkg.features.map((feat, i) => (
+                    <div key={i} className="flex items-center space-x-3 text-sm text-gray-300">
+                      <CheckCircle2 className={`w-4 h-4 ${pkg.highlight ? 'text-sky-400' : 'text-gray-600'}`} />
+                      <span className={feat.includes("Research") ? "text-sky-400 font-bold" : ""}>{feat}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <button onClick={openContact} className={`w-full py-4 rounded-2xl font-black uppercase tracking-widest transition-all ${
+                  pkg.highlight 
+                  ? 'bg-sky-500 text-black hover:bg-sky-400 shadow-lg' 
+                  : 'bg-white/10 text-white hover:bg-white/20 border border-white/10'
+                }`}>
+                  Secure Your Slot
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Lead Capture Section */}
+      <section className="py-24 bg-[#080E16]">
+        <div className="container mx-auto px-6">
+          <div className="max-w-5xl mx-auto bg-gradient-to-r from-sky-900/40 to-sky-600/10 border border-sky-500/20 rounded-[40px] p-12 overflow-hidden relative">
+            <div className="absolute right-[-10%] top-[-50%] w-80 h-80 bg-sky-500/20 rounded-full blur-[80px]"></div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10 items-center">
+              <div>
+                <h3 className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter leading-tight">Ready to start your growth?</h3>
+                <p className="text-gray-400 text-lg mb-8 leading-relaxed">
+                  We are currently accepting new clients for the upcoming month. Apply now to secure your spot.
+                </p>
+                <div className="space-y-4">
+                  <div className="flex items-center space-x-3 text-sky-400 font-medium">
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span>Free brand audit</span>
+                  </div>
+                  <div className="flex items-center space-x-3 text-sky-400 font-medium">
+                    <CheckCircle2 className="w-5 h-5" />
+                    <span>Custom growth roadmap</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="bg-black/40 backdrop-blur-md p-8 rounded-3xl border border-white/10">
+                {!submitted ? (
+                  <form className="space-y-4" onSubmit={handleSubmit}>
+                    <div className="grid grid-cols-1 gap-4">
+                      <div className="relative">
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+                        <input 
+                          name="fullname"
+                          required
+                          type="text" 
+                          placeholder="Full Name" 
+                          className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-5 py-4 focus:outline-none focus:border-sky-500 transition-all placeholder:text-gray-600" 
+                        />
+                      </div>
+                      <div className="relative">
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+                        <input 
+                          name="phone"
+                          required
+                          type="tel" 
+                          placeholder="Phone Number" 
+                          className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-5 py-4 focus:outline-none focus:border-sky-500 transition-all placeholder:text-gray-600" 
+                        />
+                      </div>
+                      <div className="relative">
+                        <Instagram className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 w-5 h-5" />
+                        <input 
+                          name="username"
+                          required
+                          type="text" 
+                          placeholder="TikTok / Instagram Username" 
+                          className="w-full bg-white/5 border border-white/10 rounded-xl pl-12 pr-5 py-4 focus:outline-none focus:border-sky-500 transition-all placeholder:text-gray-600" 
+                        />
+                      </div>
+                    </div>
+                    <button 
+                      type="submit" 
+                      disabled={isSubmitting}
+                      className="w-full py-5 bg-sky-500 text-black font-black uppercase tracking-widest rounded-xl hover:bg-sky-400 transition-all shadow-[0_0_20px_rgba(14,165,233,0.3)] disabled:opacity-50"
+                    >
+                      {isSubmitting ? "Sending..." : "Submit Application"}
+                    </button>
+                    <p className="text-[10px] text-center text-gray-600 uppercase tracking-widest font-bold">Your information is secure. We will reach out shortly.</p>
+                  </form>
+                ) : (
+                  <div className="text-center py-12 animate-in fade-in zoom-in">
+                    <div className="w-16 h-16 bg-sky-500/20 text-sky-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <CheckCircle2 size={32} />
+                    </div>
+                    <h4 className="text-2xl font-bold mb-2">Application Sent!</h4>
+                    <p className="text-gray-400 italic">We've received your data and will contact you via Phone or Telegram within 24 hours.</p>
+                    <button 
+                      onClick={() => setSubmitted(false)}
+                      className="mt-6 text-sky-500 text-sm font-bold uppercase tracking-widest underline"
+                    >
+                      Send another application
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 border-t border-white/5 bg-black/50">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-12 md:space-y-0">
+            <div className="flex flex-col items-center md:items-start">
+              <div className="flex items-center space-x-2 mb-6">
+                <div className="w-8 h-8 bg-sky-500 rounded-full flex items-center justify-center">
+                  <span className="text-black font-black text-sm italic">M</span>
+                </div>
+                <span className="text-xl font-bold tracking-tighter uppercase italic">Masinqo Marketing</span>
+              </div>
+              <p className="text-gray-600 text-sm max-w-xs text-center md:text-left">
+                The premier digital engine for high-end brands looking to dominate social ecosystems.
+              </p>
+            </div>
+
+            <div className="flex space-x-12">
+              <div className="flex flex-col space-y-4 text-center md:text-left">
+                <span className="text-xs font-black uppercase tracking-widest text-sky-500 mb-2">Connect</span>
+                <button onClick={openContact} className="text-gray-400 hover:text-white transition-colors">Telegram</button>
+                <button onClick={openContact} className="text-gray-400 hover:text-white transition-colors">Instagram</button>
+                <button onClick={openContact} className="text-gray-400 hover:text-white transition-colors">TikTok</button>
+              </div>
+              <div className="flex flex-col space-y-4 text-center md:text-left">
+                <span className="text-xs font-black uppercase tracking-widest text-sky-500 mb-2">Agency</span>
+                <button onClick={openContact} className="text-gray-400 hover:text-white transition-colors">Services</button>
+                <button onClick={openContact} className="text-gray-400 hover:text-white transition-colors">Packages</button>
+              </div>
+            </div>
+
+            <div className="text-center md:text-right">
+              <div className="text-sm font-bold mb-2 uppercase tracking-widest">Addis Ababa, Ethiopia</div>
+              <div className="text-gray-600 text-sm italic">© 2024 Masinqo Marketing Agency. All Rights Reserved.</div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-[60] bg-black p-10 flex flex-col justify-center space-y-10">
+          <button className="absolute top-10 right-10 text-white" onClick={() => setMobileMenuOpen(false)}>
+            <X size={40} />
+          </button>
+          <a href="#services" onClick={() => setMobileMenuOpen(false)} className="text-4xl font-black uppercase tracking-tighter italic">Services</a>
+          <a href="#packages" onClick={() => setMobileMenuOpen(false)} className="text-4xl font-black uppercase tracking-tighter italic">Packages</a>
+          <a href="#results" onClick={() => setMobileMenuOpen(false)} className="text-4xl font-black uppercase tracking-tighter italic">Results</a>
+          <button onClick={openContact} className="bg-sky-500 text-black py-5 rounded-2xl font-black text-xl uppercase tracking-widest">
+            Book Call
+          </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default App;
